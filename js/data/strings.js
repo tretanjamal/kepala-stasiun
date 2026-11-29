@@ -106,6 +106,8 @@ window.KS_STR = {
     bintangNama: ['Jam tepat tanpa petunjuk', 'Peluit tepat waktu', 'Semua kereta tanpa petunjuk ke-3'],
     pesan: ['Ayo coba lagi. Kamu pasti bisa!', 'Bagus! Ayo kumpulkan bintang lagi.', 'Hebat! Sedikit lagi bintang penuh.', 'Luar biasa! Kamu kepala stasiun hebat!']
   },
+  penutup: { judul: 'Terima Kasih Sudah Bermain!', oleh: 'Gim ini dibuat oleh', tahun: 'Tahun Pembuatan: 2026',
+    pesan: 'Sampai jumpa lagi di stasiun!', level: 'Pilih Level', awal: 'Halaman Awal', tombol: 'Selesai' },
   sertifikat: { judul: 'SERTIFIKAT', sub: 'Kepala Stasiun Cilik', beri: 'diberikan kepada', anon: '. . . . . . . . . . . . . . . . . . . .',
     selesai: 'telah menyelesaikan semua level Kepala Stasiun dan mampu:', bintang: 'Bintang terkumpul', tanggal: 'Tanggal', bu: 'Bu Wati', buJab: 'Kepala Stasiun',
     pengembang: 'Pengembang: Jamaluddin dan Ike Kartika Sari', nama: 'Tulis namamu (boleh kosong)', simpan: 'Simpan Gambar', cetak: 'Cetak', privasi: 'Nama hanya disimpan di perangkat ini.',

@@ -42,7 +42,7 @@
     var note = h('div', { class: 'certnote', 'aria-live': 'polite' });
     function save() { try { cv.toBlob(function (b) { if (!b) { note.textContent = C.gagal; return; } var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sertifikat-kepala-stasiun.png'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 500); }, 'image/png'); } catch (e) { note.textContent = C.gagal; } }
     function print() { try { var im = document.getElementById('printimg') || document.body.appendChild(h('img', { id: 'printimg', alt: C.judul })); im.src = cv.toDataURL('image/png'); setTimeout(function () { window.print(); }, 200); } catch (e) { note.textContent = C.gagal; } }
-    var bar = h('div', { class: 'panel certbar' }, input, KS.btn(C.simpan, 'g', save), KS.btn(C.cetak, 'b', print), KS.btn(S.btn.kembali, 'e', function () { KS.go('select', { mode: P.mode }); }));
+    var bar = h('div', { class: 'panel certbar' }, input, KS.btn(C.simpan, 'g', save), KS.btn(C.cetak, 'b', print), KS.btn(S.penutup.tombol, 'e', function () { KS.go('penutup', { mode: P.mode }); }));
     root.append(h('div', { class: 'certpriv' }, C.privasi), bar, note);
     KS.audio.play('hasil');
     if (KS.test) window.__cert = { canvasOk: function () { try { cv.toDataURL('image/png'); return true; } catch (e) { return false; } }, name: function (t) { input.value = t; input.dispatchEvent(new Event('input')); } };
