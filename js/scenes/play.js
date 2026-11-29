@@ -59,7 +59,7 @@
     board.appendChild(boardRows); root.appendChild(board);
 
     /* panel jam */
-    var setClock = KS.makeClock({ interactive: true, two: two, mins: LV.mins || (L === 2 ? [0, 30] : (L === 3 ? [0, 15, 30, 45] : [0, 30])), step: 60, label: 'Jam di papan keberangkatan', onChange: onClockChange, start: 12 * 60 });
+    var setClock = KS.makeClock({ interactive: true, two: two, mins: LV.mins || (L === 1 ? [0, 30] : KS.gen.minsOf(L)), step: 60, label: 'Jam di papan keberangkatan', onChange: onClockChange, start: 12 * 60 });
     setClock.el.classList.add('setclock');
     var bPasang = KS.btn(S.btn.pasang, 'g big', pasang);
     var setPanel = h('div', { class: 'panel setpanel' + (two ? ' twoh' : '') }, setClock.el);

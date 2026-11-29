@@ -93,6 +93,8 @@
     level1: function (seed) { return G.level(1, seed); },
     review: function (used, seed) { return G.reviewTrain(1, { h: 10, m: 0 }, used, seed, { m: 0, v: 0 }); }
   };
+  /* menit yang dipakai jadwal tiap level: jarum menit pemain harus bisa menunjuk semuanya */
+  G.minsOf = function (level) { return LV[level].mins.slice(); };
   KS.gen = G;
   if (typeof module !== 'undefined') module.exports = G;
 })();
