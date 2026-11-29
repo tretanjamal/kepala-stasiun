@@ -309,3 +309,14 @@ img.bg{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}
 .pbu .rbubble{margin-bottom:84px;font-size:24px}
 .pbtns{position:absolute;right:60px;top:600px;display:flex;gap:18px}.pbtns .btn{position:static;min-width:220px}
 .pcard{gap:16px;padding:16px 16px}.pfoto{width:132px;height:132px}.pnama{font-size:30px;white-space:nowrap}
+
+/* Hasil: kolom kanan setinggi tetap agar Catatan untuk Guru tidak tertutup tombol (8 kartu di Level 4/5) */
+.result .rr{top:22px;height:604px;display:flex;flex-direction:column}
+.result .rr .know{flex:none;margin-bottom:10px}
+.result .teacher{flex:1;min-height:0;overflow:hidden}
+.teacher p{margin-bottom:3px}
+.kartu.many{gap:4px 10px}.kartu.many .kcard img{height:50px}.kartu.many .kcard .mini{width:76px;height:25px}.kartu.many .kcard .mini svg{width:76px}
+.kartu.tiny .kcard img{height:40px}
+.teacher.nofmt .small{display:none}
+.kartu.many .kcard img{height:58px}.kartu.many.tiny .kcard img{height:42px}
+.result .teacher{flex:0 1 auto}

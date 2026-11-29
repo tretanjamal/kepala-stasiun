@@ -25,11 +25,13 @@
     var seen = {}; (st.dests || []).forEach(function (d) { if (seen[d]) return; seen[d] = 1; var t = KS.dest(d);
       cards.appendChild(h('div', { class: 'kcard' }, (KS.sprite('kartu-' + d) || (d === 'beach' && A.kartuBeach)) ? h('img', { src: KS.sprite('kartu-' + d) || A.kartuBeach, alt: 'Kartu ' + t.nama }) : h('div', { class: 'mini', html: KS.trainHTML(d, 150) }), h('small', null, t.nama))); });
     var wordsTxt = Object.keys(st.words || {}).map(function (k) { return k + ' (' + st.words[k] + 'x)'; }).join(', ') || '-';
+    var G = H.gr, fill = function (t, o) { return t.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
+    var V = { L: P.level, m: P.mode === 'santai' ? 'Santai' : 'Normal', t: st.trains || 0, q: st.questions || 0, h3: st.hint3 || 0, f: st.first || 0, qf: st.qfirst || 0, e: st.early || 0, l: st.late || 0 };
     var teacher = h('div', { class: 'panel teacher' }, h('h3', null, H.guru),
-      h('p', null, 'Level ' + P.level + ' (' + (P.mode === 'santai' ? 'Santai' : 'Normal') + '): ' + st.trains + ' kereta, ' + (st.questions || 0) + ' pertanyaan. Benar pada percobaan pertama: kereta ' + st.first + '/' + st.trains + ', pertanyaan ' + (st.qfirst || 0) + '/' + (st.questions || 0) + '. Petunjuk tingkat 3: ' + st.hint3 + 'x.'),
-      h('p', null, 'Per tag (benar pertama kali): ' + Object.keys(tg).map(function (k) { return k + ' ' + tg[k].ok + '/' + tg[k].total; }).join('; ') + '.'),
-      h('p', null, 'Peluit terlalu cepat ' + st.early + 'x, terlambat ' + st.late + 'x.' + (wordsTxt === '-' ? '' : ' Perlu diulang: ' + wordsTxt + '.')),
-      h('p', { class: 'small' }, 'Papan memakai format Inggris 7:30 (Indonesia: 07.30).'));
+      h('p', null, fill(G.ringkas, V) + ' ' + fill(G.pertama, V)),
+      h('p', null, G.tag + Object.keys(tg).map(function (k) { return k + ' ' + tg[k].ok + '/' + tg[k].total; }).join('; ') + '.'),
+      h('p', null, fill(G.peluit, V) + (wordsTxt === '-' ? '' : G.ulang + wordsTxt + '.')),
+      h('p', { class: 'small' }, G.format));
     var right = h('div', { class: 'rr' }, h('div', { class: 'panel know' }, h('b', null, H.kuasai), skills, h('b', { class: 'kt' }, H.kartu), cards), teacher);
     root.append(left, right);
     var btns = h('div', { class: 'rbtns' }, KS.btn(S.btn.lagi, 'g', function () { KS.go('play', { mode: P.mode, level: P.level }); }));
@@ -37,6 +39,9 @@
     if (KS.certReady()) btns.appendChild(KS.btn(S.sertifikat.tombol, 'e', function () { KS.go('cert', { mode: P.mode }); }));
     btns.appendChild(KS.btn(S.btn.menu, 'k', function () { KS.go('select', { mode: P.mode }); }));
     root.appendChild(btns);
+    if (seen && Object.keys(seen).length > 5) cards.classList.add('many');
+    /* pengaman: panel guru tidak boleh masuk ke bawah tombol */
+    KS.wait(0.05, function () { [['many', 'tiny'], ['tiny', 'nofmt']].forEach(function (s) { if (teacher.scrollHeight > teacher.clientHeight + 1) { cards.classList.add(s[1]); if (s[1] === 'nofmt') teacher.classList.add('nofmt'); } }); });
     KS.audio.play('hasil');
     stars.forEach(function (on, i) { if (!on) return; var k = stars.slice(0, i).filter(Boolean).length;
       KS.wait(0.7 + k * 0.7, function () { starEls[i].querySelector('svg').outerHTML = KS.starSVG(true, 96); starEls[i].classList.add('pop'); KS.audio.sfx('star', k); }); });

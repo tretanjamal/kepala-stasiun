@@ -93,6 +93,9 @@ window.KS_STR = {
   hasil: {
     judul: 'Hasil Belajarku', koin: 'Koin', bintang: 'Bintang', guru: 'Catatan untuk Guru',
     kuasai: 'Aku sudah tahu:', kartu: 'Kartu kereta baru',
+    gr: { ringkas: 'Level {L} ({m}): {t} kereta, {q} pertanyaan. Petunjuk tingkat 3: {h3}x.',
+      pertama: 'Benar pada percobaan pertama: kereta {f}/{t}, pertanyaan {qf}/{q}.', tag: 'Per tag (benar pertama kali): ',
+      peluit: 'Peluit terlalu cepat {e}x, terlambat {l}x.', ulang: ' Perlu diulang: ', format: 'Papan memakai format Inggris 7:30 (Indonesia: 07.30).' },
     skill: {
       'jam-tepat': 'Aku tahu "seven o\'clock" = jam tujuh tepat.',
       'setengah': 'Aku tahu "half past seven" = setengah delapan.',
