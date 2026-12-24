@@ -112,7 +112,7 @@ window.KS_STR = {
   penutup: { judul: 'Terima Kasih Sudah Bermain!', oleh: 'Gim ini dibuat oleh', tahun: 'Tahun Pembuatan: 2026',
     pesan: 'Sampai jumpa lagi di stasiun!', level: 'Pilih Level', awal: 'Halaman Awal', tombol: 'Selesai' },
   sertifikat: { judul: 'SERTIFIKAT', sub: 'Kepala Stasiun Cilik', beri: 'diberikan kepada', anon: '. . . . . . . . . . . . . . . . . . . .',
-    selesai: 'telah menyelesaikan semua level Kepala Stasiun dan mampu:', bintang: 'Bintang terkumpul', tanggal: 'Tanggal', bu: 'Bu Wati', buJab: 'Kepala Stasiun',
+    selesai: 'telah menyelesaikan semua level Kepala Stasiun dan mampu:', selesai4: 'telah menyelesaikan Level 1 sampai 4 Kepala Stasiun dan mampu:', bintang: 'Bintang terkumpul', tanggal: 'Tanggal', bu: 'Bu Wati', buJab: 'Kepala Stasiun',
     pengembang: 'Pengembang: Jamaluddin dan Ike Kartika Sari', nama: 'Tulis namamu (boleh kosong)', simpan: 'Simpan Gambar', cetak: 'Cetak', privasi: 'Nama hanya disimpan di perangkat ini.',
     gagal: 'Gambar tidak bisa disimpan di perangkat ini. Coba tombol Cetak.', tombol: 'Sertifikat', lanjut: 'Level berikutnya',
     bulan: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],

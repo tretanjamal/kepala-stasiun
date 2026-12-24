@@ -11,13 +11,13 @@
     var c = cv.getContext('2d'), FF = '"Poppins KS","Poppins","Trebuchet MS","Segoe UI",sans-serif', T = '#3A2A1F';
     c.clearRect(0, 0, 1280, 720); if (bg) c.drawImage(bg, 0, 0, 1280, 720); else { c.fillStyle = '#FFF3D6'; c.fillRect(0, 0, 1280, 720); }
     c.textAlign = 'center'; c.fillStyle = T;
-    c.font = '700 40px ' + FF; c.fillStyle = '#B5442E'; c.fillText(C.judul, 640, 86);
-    c.fillStyle = '#1F5F4A'; c.font = '700 34px ' + FF; c.fillText(C.sub, 640, 200);
-    c.fillStyle = T; c.font = '500 24px ' + FF; c.fillText(C.beri, 640, 240);
+    c.font = '700 40px ' + FF; c.fillStyle = '#B5442E'; c.fillText(C.judul, 640, 95);
+    c.fillStyle = '#1F5F4A'; c.font = '700 34px ' + FF; c.fillText(C.sub, 640, 196);
+    c.fillStyle = T; c.font = '500 24px ' + FF; c.fillText(C.beri, 640, 232);
     var nm = (name || '').trim() || C.anon, size = 62; c.font = '700 ' + size + 'px ' + FF; while (c.measureText(nm).width > 760 && size > 28) { size -= 2; c.font = '700 ' + size + 'px ' + FF; }
-    c.fillText(nm, 640, 306); c.fillStyle = '#F4B73F'; c.fillRect(380, 320, 520, 5);
-    c.fillStyle = T; c.font = '500 23px ' + FF; c.fillText(C.selesai, 640, 362);
-    var tags = KS.store.get('skills', []), order = ['jam-tepat', 'setengah', 'seperempat', 'hari', 'jawab-waktu'], y = 398;
+    c.fillText(nm, 640, 294); c.fillStyle = '#F4B73F'; c.fillRect(380, 308, 520, 5);
+    c.fillStyle = T; c.font = '500 23px ' + FF; c.fillText(KS.levelDone(5) ? C.selesai : C.selesai4, 640, 347);
+    var tags = KS.store.get('skills', []), order = ['jam-tepat', 'setengah', 'seperempat', 'hari', 'jawab-waktu'], y = 381;
     var sk = order.filter(function (k) { return tags.indexOf(k) >= 0; }); if (!sk.length) sk = ['jam-tepat'];
     c.textAlign = 'left'; c.font = '500 23px ' + FF;
     sk.slice(0, 5).forEach(function (k) { c.fillText('\u2022 ' + C.skill[k], 300, y); y += 27; });

@@ -10,7 +10,7 @@
     var seed = P.seed || (Date.now() % 100000);
     var X = { queue: G.level(L, seed), i: 0, phase: 'init', cur: null, wrong: 0, streak: 0, wrongStreak: 0, stationMin: 6 * 60, dep: 0, speed: 1,
       running: false, coins: 0, shownCoins: 0, idle: 0, annId: 0, onboard: L === 1 && !KS.store.get('onboard', false), reviews: 0, early: 0, late: 0,
-      first: 0, count: 0, hint3: 0, words: {}, departed: [], santaiReady: false, days: {}, seen: {}, tags: {}, qCount: 0, qFirst: 0, qReview: 0, lastTrain: null, opts: null, qrng: G.rng(seed + 77), elapsed: 0 };
+      first: 0, count: 0, hint3: 0, words: {}, departed: [], santaiReady: false, days: {}, seen: {}, tags: {}, qCount: 0, qFirst: 0, qReview: 0, opts: null, qrng: G.rng(seed + 77), elapsed: 0 };
 
     /* ---------- DOM ---------- */
     root.classList.add('play'); root.classList.toggle('lv-two', two); root.classList.toggle('lv-days', daysMode);
@@ -131,6 +131,7 @@
     /* ---------- papan ---------- */
     function dayAbbr(t) { return t.days ? t.days.map(function (d) { return G.ABBR[G.DAYS.indexOf(d)]; }).join('+') : ''; }
     function addRow(t) {
+      var old = boardRows.querySelector('[data-dest="' + t.dest + '"]'); if (old) boardRows.removeChild(old); /* satu tujuan = satu baris */
       var d = KS.dest(t.dest), row = h('div', { class: 'row', 'data-dest': t.dest },
         h('i', { class: 'sw', style: 'background:' + d.warna }), h('span', { class: 'dn' }, d.nama), t.days ? h('span', { class: 'dy' }, dayAbbr(t)) : null, h('span', { class: 'tm' }, h('b', null, '--:--')));
       boardRows.appendChild(row); t.row = row;
@@ -166,7 +167,10 @@
     function replay(rate) { if (X.cur && X.cur.kind === 'train' && (X.phase === 'set' || X.phase === 'wait' || X.phase === 'announce')) { X.idle = 0; announce(rate, X.phase === 'announce'); } else if (X.phase === 'qans') { speakQ(rate); } }
 
     /* ---------- alur ---------- */
-    function nextItem() { if (X.i >= X.queue.length) return finish(); var it = X.queue[X.i]; if (it.kind === 'q') startQuestion(it); else startTrain(it); }
+    function nextItem() { if (X.i >= X.queue.length) return finish(); var it = X.queue[X.i];
+      /* pertanyaan ulangan disusun saat akan ditanyakan, hanya dari kereta yang masih terlihat di papan */
+      if (it.missed) it = X.queue[X.i] = G.reviewQuestion(L, X.queue.filter(function (z) { return z.row && z.row.parentNode === boardRows; }), it.missed, seed + 5);
+      if (it.kind === 'q') startQuestion(it); else startTrain(it); }
     function startTrain(t) {
       X.cur = t; X.wrong = 0; X.phase = 'announce'; X.idle = 0; X.running = false; X.santaiReady = false;
       bWhistle.style.visibility = ''; cards.classList.remove('on'); setPanel.classList.remove('hide');
@@ -211,7 +215,14 @@
       if (daysMode) setDays(t.days);
       if (two && t.m) sayBridge(t.h, t.m, t.v); else say(B.salah3 + (t.h % 12 || 12) + '.', 'mikir');
       setClock.to(t.h * 60 + t.m, 0.9, function () { readoutUpdate(); KS.wait(1.1, function () { accept(true); }); });
-      if (!t.review && X.reviews < 2) { X.reviews++; var last = X.lastTrain || t; X.queue.push(G.reviewTrain(L, last, X.queue.filter(function (q) { return q.kind === 'train'; }).map(function (q) { return q.dest; }), seed + 31 * X.reviews, t)); refreshDots(); }
+      if (!t.review && X.reviews < 2) { X.reviews++; addReviewTrain(t); refreshDots(); }
+    }
+    /* kereta ulangan selalu berangkat setelah kereta reguler terakhir, urut waktu */
+    function addReviewTrain(t) {
+      var tr = X.queue.filter(function (q) { return q.kind === 'train'; }), reg = tr.filter(function (q) { return !q.review; }), rev = tr.filter(function (q) { return q.review; });
+      var n = G.reviewTrain(L, reg[reg.length - 1], tr.map(function (q) { return q.dest; }), seed + 31 * X.reviews, t, rev.map(G.mins)), at = X.queue.length;
+      for (var i = X.queue.length - 1; i > X.i; i--) if (X.queue[i].review && X.queue[i].kind === 'train' && G.mins(X.queue[i]) > G.mins(n)) at = i;
+      X.queue.splice(at, 0, n);
     }
     function clearHints() { caption.classList.remove('hl'); setClock.grow(null); var n = setClock.svg.querySelectorAll('.num.hint'); for (var i = 0; i < n.length; i++) n[i].classList.remove('hint'); if (tabs) Array.prototype.forEach.call(tabs.children, function (b) { b.classList.remove('hint'); }); }
     function accept(hinted) {
@@ -220,7 +231,7 @@
       if (ok1) { X.first++; X.streak++; X.wrongStreak = 0; } else X.streak = 0;
       tagAdd(t.tag, ok1); tagAdd('simak-jadwal', ok1); if (daysMode) tagAdd('hari', ok1);
       KS.audio.sfx('correct'); if (!hinted) say(' ', 'senang');
-      flipRow(t); X.lastTrain = t;
+      flipRow(t);
       KS.wait(0.5, function () { burst(1070, 330, 8); arrive(t); });
     }
     function arrive(t) {
@@ -300,7 +311,7 @@
       } else {
         X.hint3++; X.phase = 'qshow'; say(B.jwb3, 'mikir');
         Array.prototype.forEach.call(cards.children, function (c, i) { if (X.opts[i].ok) { c.disabled = false; c.classList.add('good'); } });
-        if (!q.review && X.qReview < 1) { X.qReview++; var trains = X.queue.filter(function (z) { return z.kind === 'train'; }); X.queue.push(G.reviewQuestion(L, trains, q, seed + 5)); refreshDots(); }
+        if (!q.review && X.qReview < 1) { X.qReview++; X.queue.push({ kind: 'q', review: true, missed: q }); refreshDots(); }
         KS.wait(1.6, function () { qDone(q, true, null); });
       }
     }
@@ -367,6 +378,6 @@
       clickCard: function (i) { cards.children[i].click(); },
       angles: function () { return { hour: setClock.get() * 0.5, min: setClock.get() * 6, total: setClock.get() }; }
     };
-    return { exit: function () { off(); KS.speech.cancel(); document.removeEventListener('keydown', onKey); if (window.__play) delete window.__play; } };
+    return { exit: function () { off(); X.annId++; X.phase = 'exit'; KS.speech.cancel(); document.removeEventListener('keydown', onKey); if (window.__play) delete window.__play; } };
   });
 })();

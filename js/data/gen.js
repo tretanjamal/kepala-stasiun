@@ -70,8 +70,9 @@
       return shuffle(opts, r);
     },
     /* kereta/pertanyaan ulangan (bentuk serupa) untuk yang keliru */
-    reviewTrain: function (level, last, usedDests, seed, missed) {
-      var r = rng(seed), cfg = LV[level], from = G.mins(last) + 15, sl = slots(cfg.mins, 12).filter(function (s) { return G.mins(s) >= from; });
+    /* last = kereta reguler terakhir; taken = jam (menit) kereta ulangan yang sudah ada */
+    reviewTrain: function (level, last, usedDests, seed, missed, taken) {
+      var r = rng(seed), cfg = LV[level], from = G.mins(last) + 15, sl = slots(cfg.mins, 12).filter(function (s) { return G.mins(s) >= from && (taken || []).indexOf(G.mins(s)) < 0; });
       var same = sl.filter(function (s) { return s.m === missed.m; }); if (same.length) sl = same;
       var s = sl.length ? sl[Math.floor(r() * sl.length)] : { h: 12, m: 0 };
       var ids = G.ids().filter(function (i) { return usedDests.indexOf(i) < 0; }), dest = shuffle(ids, r)[0] || missed.dest;

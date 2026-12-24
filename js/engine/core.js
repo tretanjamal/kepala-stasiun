@@ -57,12 +57,13 @@
     outBack: function (t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
   };
   var tweens = [];
-  KS.tween = function (dur, fn, ease, done) {
-    if (KS.reduce) dur = Math.min(dur, 0.08);
+  KS.tween = function (dur, fn, ease, done) { return add2(KS.reduce ? Math.min(dur, 0.08) : dur, fn, ease, done); };
+  function add2(dur, fn, ease, done) {
     var tw = { t: 0, dur: dur, fn: fn, ease: ease || KS.ease.outCubic, done: done, dead: false, cancel: function () { tw.dead = true; } };
     tweens.push(tw); return tw;
-  };
-  KS.wait = function (sec, fn) { return KS.tween(sec, function () {}, KS.ease.linear, fn); };
+  }
+  /* jeda baca: tidak ikut dipendekkan oleh "Kurangi animasi" agar pesan sempat terbaca */
+  KS.wait = function (sec, fn) { return add2(sec, function () {}, KS.ease.linear, fn); };
 
   /* loop berbasis delta, berhenti saat tab tersembunyi */
   var subs = [], last = 0;
@@ -75,7 +76,8 @@
     step(dt);
   }
   function step(dt) {
-    for (var i = tweens.length - 1; i >= 0; i--) {
+    /* saat modal terbuka alur gim ikut berhenti */
+    if (!KS.modalOpen) for (var i = tweens.length - 1; i >= 0; i--) {
       var tw = tweens[i];
       if (tw.dead) { tweens.splice(i, 1); continue; }
       tw.t += dt; var p = Math.min(1, tw.t / (tw.dur || 0.0001));
@@ -94,7 +96,8 @@
   /* skala kanvas logis 1280x720 */
   KS.scale = 1;
   function fit() {
-    var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1280, h / 720);
+    /* clientWidth, bukan innerWidth: di ponsel innerWidth ikut melebar oleh kanvas 1280 px */
+    var de = document.documentElement, w = de.clientWidth || window.innerWidth, h = de.clientHeight || window.innerHeight, s = Math.min(w / 1280, h / 720);
     KS.scale = s;
     var st = document.getElementById('stage');
     st.style.transform = 'translate(' + ((w - 1280 * s) / 2) + 'px,' + ((h - 720 * s) / 2) + 'px) scale(' + s + ')';
@@ -112,6 +115,8 @@
   KS.go = function (name, params) {
     /* gerbang tunggal: level terkunci tidak bisa dimainkan dari jalur mana pun */
     if (name === 'play' && !KS.levelOpen((params && params.level) || 1)) { params = { mode: params && params.mode, locked: params.level }; name = 'select'; }
+    /* hentikan jeda/animasi adegan lama agar alurnya tidak berlanjut di layar lain */
+    tweens.forEach(function (tw) { tw.dead = true; });
     var stage = document.getElementById('stage'), old = cur;
     var root = KS.h('div', { class: 'scene', 'data-scene': name });
     stage.appendChild(root);

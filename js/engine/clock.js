@@ -54,11 +54,19 @@
         var ang = Math.atan2(dx, -dy) * 180 / Math.PI; if (ang < 0) ang += 360;
         return { ang: ang, rad: rad };
       }
+      function away(a, b) { var d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); }
       function apply(ev, first) {
         var p = fromPointer(ev);
-        if (first) dragT = (!two || p.rad < 88) ? 'hour' : 'min';
+        if (first) {
+          /* pilih jarum yang dipegang: tepi luar = menit; di dalam = jarum yang paling dekat dengan jari */
+          var dh = away(p.ang, total * 0.5), dm = away(p.ang, total * 6);
+          dragT = two && (p.rad >= 88 || (dm < 15 && dm < dh)) ? 'min' : 'hour';
+        }
+        if (p.rad < 16) return; /* poros: arah jari belum jelas */
         if (dragT === 'hour') {
-          if (api.lockHour) return; var n = Math.round(p.ang / 30) % 12 || 12;
+          if (api.lockHour) return;
+          /* jarum pendek bergeser mengikuti menit (7:30 = di antara 7 dan 8), jadi geserannya dikurangi dulu */
+          var n = ((Math.round((p.ang - api.minute() * 0.5) / 30) + 12) % 12) || 12;
           if (n !== api.hour()) { var m0 = api.minute(); total = n * 60 + m0; draw(); emit('drag'); }
         } else {
           if (api.lockMin) return; var m = snapMin(Math.round(p.ang / 6) % 60);
