@@ -40,7 +40,7 @@ window.KS_STR = {
     judul: 'Pengembang',
     orang: [
       { nama: 'Jamaluddin', instansi: 'UPTD SMPN 2 Robatal', email: 'jamaluddin551@guru.smp.belajar.id', ig: 'tretanjamal', igLabel: 'Instagram',
-        tahun: 'Tahun Pembuatan: 2026', foto: 'assets/img/dev-jamaluddin.jpg', prestasiLabel: 'Prestasi dan Pengalaman',
+        tahun: 'Tahun Pembuatan: 2026', situs: [['Pengembang', 'taneyan.com'], ['CV', 'yukmain.id/tretanjamal']], foto: 'assets/img/dev-jamaluddin.jpg', prestasiLabel: 'Prestasi dan Pengalaman',
         prestasi: ['Narasumber Digitalisasi Pembelajaran Kemendikdasmen', 'Guru Pejuang Digital',
           'Juara 1 Lomba Inovasi Guru SMP Kabupaten Sampang 2026', 'Juara 1 Guru Inspiratif SMP Kabupaten Sampang 2026',
           'Komunitas Belajar Terbaik BLPT Kemendikdasmen 2024'] },

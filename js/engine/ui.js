@@ -126,6 +126,8 @@
       if (p.ig) info.appendChild(h('div', { class: 'igrow' }, h('img', { class: 'igicon', src: KS_ASSETS.img.ikonIG, alt: p.igLabel, width: 30, height: 30 }), h('span', null, p.ig)));
       if (p.prestasi) info.appendChild(h('div', { class: 'blk' }, h('b', null, p.prestasiLabel), h('ul', null, p.prestasi.map(function (t) { return h('li', null, t); }))));
       if (p.tahun) info.appendChild(h('div', { class: 'tahun' }, p.tahun));
+      /* teks biasa, bukan tautan: gim tidak boleh punya tautan keluar */
+      if (p.situs) info.appendChild(h('div', { class: 'situs' }, p.situs.map(function (x) { return h('div', null, x[0] + ' ', h('b', null, x[1])); })));
       box.appendChild(info);
       ind.textContent = (idx + 1) + ' / ' + D.orang.length;
     }
